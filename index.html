@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NutriPlan - AI-Powered Nutrition Planner, Meal Analyzer, Calorie Calculator, and Grocery List Generator.">
+  <title>NutriPlan | Premium Nutrition & Meal Planner</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i data-lucide="leaf"></i>
+        </div>
+        <span class="logo-text">Nutri<span class="logo-accent">Plan</span></span>
+      </div>
+      
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#planner" class="nav-item" data-tab="planner">
+          <i data-lucide="calendar"></i>
+          <span>Weekly Planner</span>
+        </a>
+        <a href="#suggestions" class="nav-item" data-tab="suggestions">
+          <i data-lucide="cooking-pot"></i>
+          <span>Healthy Recipes</span>
+        </a>
+        <a href="#analyzer" class="nav-item" data-tab="analyzer">
+          <i data-lucide="sparkles"></i>
+          <span>Meal Analyzer</span>
+        </a>
+        <a href="#calculator" class="nav-item" data-tab="calculator">
+          <i data-lucide="calculator"></i>
+          <span>Calorie Calculator</span>
+        </a>
+        <a href="#grocery" class="nav-item" data-tab="grocery">
+          <i data-lucide="shopping-basket"></i>
+          <span>Grocery List</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="quick-profile" id="sidebar-profile-btn">
+          <div class="profile-avatar">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="profile-info">
+            <span class="profile-name" id="sidebar-user-name">Guest User</span>
+            <span class="profile-goal" id="sidebar-user-goal">Goal: Maintain</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Navigation Header -->
+    <header class="mobile-header">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i data-lucide="leaf"></i>
+        </div>
+        <span class="logo-text">Nutri<span class="logo-accent">Plan</span></span>
+      </div>
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+        <i data-lucide="menu"></i>
+      </button>
+    </header>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#dashboard" class="mobile-nav-item active" data-tab="dashboard">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#planner" class="mobile-nav-item" data-tab="planner">
+        <i data-lucide="calendar"></i>
+        <span>Weekly Planner</span>
+      </a>
+      <a href="#suggestions" class="mobile-nav-item" data-tab="suggestions">
+        <i data-lucide="cooking-pot"></i>
+        <span>Recipes</span>
+      </a>
+      <a href="#analyzer" class="mobile-nav-item" data-tab="analyzer">
+        <i data-lucide="sparkles"></i>
+        <span>Analyzer</span>
+      </a>
+      <a href="#calculator" class="mobile-nav-item" data-tab="calculator">
+        <i data-lucide="calculator"></i>
+        <span>Calculator</span>
+      </a>
+      <a href="#grocery" class="mobile-nav-item" data-tab="grocery">
+        <i data-lucide="shopping-basket"></i>
+        <span>Grocery</span>
+      </a>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Toast Notification Panel -->
+      <div class="toast-container" id="toast-container"></div>
+
+      <!-- DASHBOARD TAB -->
+      <section id="dashboard" class="tab-content active">
+        <div class="header-banner">
+          <div>
+            <h1 class="page-title">Welcome back, <span id="dash-greeting-name">Nutritionist</span>!</h1>
+            <p class="page-subtitle" id="dash-date-string">Thursday, July 2, 2026</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="dash-quick-calc-btn">
+              <i data-lucide="scale"></i> Update Goal
+            </button>
+            <button class="btn btn-primary" id="dash-quick-planner-btn">
+              <i data-lucide="plus"></i> Plan Today
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Main Progress Wheel Card -->
+          <div class="glass-card main-calories-card">
+            <h3 class="card-title">Daily Calorie Target</h3>
+            <div class="progress-ring-container">
+              <svg class="progress-ring" width="220" height="220">
+                <circle class="progress-ring-circle-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="12" fill="transparent" r="90" cx="110" cy="110"/>
+                <circle class="progress-ring-circle" id="calorie-progress-ring" stroke="var(--primary)" stroke-width="12" stroke-dasharray="565.48" stroke-dashoffset="565.48" fill="transparent" r="90" cx="110" cy="110"/>
+              </svg>
+              <div class="progress-ring-text">
+                <span class="value-current" id="dash-cal-current">0</span>
+                <span class="value-divider">/</span>
+                <span class="value-total" id="dash-cal-target">2,000</span>
+                <span class="value-unit">kcal</span>
+              </div>
+            </div>
+            <div class="calories-status-text" id="dash-cal-status">
+              0% of your daily limit consumed. 2,000 kcal remaining.
+            </div>
+          </div>
+
+          <!-- Macros Progress Grid -->
+          <div class="glass-card macros-summary-card">
+            <h3 class="card-title">Macronutrient Targets</h3>
+            <div class="macros-flex-container">
+              
+              <!-- Protein -->
+              <div class="macro-bar-group">
+                <div class="macro-bar-header">
+                  <div class="macro-label">
+                    <span class="dot dot-protein"></span> Protein
+                  </div>
+                  <div class="macro-values">
+                    <span id="dash-protein-current">0g</span> / <span id="dash-protein-target">150g</span>
+                  </div>
+                </div>
+                <div class="macro-bar-bg">
+                  <div class="macro-bar-fill fill-protein" id="dash-protein-bar" style="width: 0%;"></div>
+                </div>
+                <div class="macro-percentage" id="dash-protein-percent">0%</div>
+              </div>
+
+              <!-- Carbs -->
+              <div class="macro-bar-group">
+                <div class="macro-bar-header">
+                  <div class="macro-label">
+                    <span class="dot dot-carbs"></span> Carbohydrates
+                  </div>
+                  <div class="macro-values">
+                    <span id="dash-carbs-current">0g</span> / <span id="dash-carbs-target">200g</span>
+                  </div>
+                </div>
+                <div class="macro-bar-bg">
+                  <div class="macro-bar-fill fill-carbs" id="dash-carbs-bar" style="width: 0%;"></div>
+                </div>
+                <div class="macro-percentage" id="dash-carbs-percent">0%</div>
+              </div>
+
+              <!-- Fats -->
+              <div class="macro-bar-group">
+                <div class="macro-bar-header">
+                  <div class="macro-label">
+                    <span class="dot dot-fats"></span> Fats
+                  </div>
+                  <div class="macro-values">
+                    <span id="dash-fats-current">0g</span> / <span id="dash-fats-target">65g</span>
+                  </div>
+                </div>
+                <div class="macro-bar-bg">
+                  <div class="macro-bar-fill fill-fats" id="dash-fats-bar" style="width: 0%;"></div>
+                </div>
+                <div class="macro-percentage" id="dash-fats-percent">0%</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Schedule Overview -->
+        <div class="glass-card todays-schedule-card">
+          <div class="card-header-flex">
+            <h3 class="card-title">Today's Planned Meals</h3>
+            <button class="btn btn-sm btn-outline-primary" id="dash-edit-today-btn">
+              <i data-lucide="edit-3"></i> Full Planner
+            </button>
+          </div>
+          <div class="todays-meals-grid" id="todays-meals-list">
+            <!-- Dynamically populated today's meals -->
+            <div class="meal-slot-preview">
+              <div class="meal-time">Breakfast</div>
+              <div class="meal-content-placeholder">No meal planned yet</div>
+            </div>
+            <div class="meal-slot-preview">
+              <div class="meal-time">Lunch</div>
+              <div class="meal-content-placeholder">No meal planned yet</div>
+            </div>
+            <div class="meal-slot-preview">
+              <div class="meal-time">Dinner</div>
+              <div class="meal-content-placeholder">No meal planned yet</div>
+            </div>
+            <div class="meal-slot-preview">
+              <div class="meal-time">Snacks</div>
+              <div class="meal-content-placeholder">No meal planned yet</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEEKLY PLANNER TAB -->
+      <section id="planner" class="tab-content">
+        <div class="header-banner">
+          <div>
+            <h1 class="page-title">Weekly Meal Planner</h1>
+            <p class="page-subtitle">Schedule your meals, balance your nutrition targets, and organize your week.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-outline-danger" id="planner-clear-btn">
+              <i data-lucide="trash-2"></i> Clear Plan
+            </button>
+            <button class="btn btn-secondary" id="planner-copy-prev-btn">
+              <i data-lucide="copy"></i> Copy Prev Day
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop Calendar Grid -->
+        <div class="planner-days-grid" id="weekly-planner-grid">
+          <!-- Mon-Sun populated dynamically in app.js -->
+        </div>
+      </section>
+
+      <!-- HEALTHY RECIPES / SUGGESTIONS TAB -->
+      <section id="suggestions" class="tab-content">
+        <div class="header-banner">
+          <div>
+            <h1 class="page-title">Healthy Meal Suggestions</h1>
+            <p class="page-subtitle">Handpicked nutrient-dense recipes. Filter by your goal and add directly to your planner.</p>
+          </div>
+        </div>
+
+        <div class="recipes-container">
+          <!-- Filters & Search -->
+          <div class="recipes-filter-panel glass-card">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="recipe-search-input" placeholder="Search ingredients, names, types...">
+            </div>
+            <div class="filter-groups">
+              <button class="filter-chip active" data-filter="all">All Recipes</button>
+              <button class="filter-chip" data-filter="high-protein">High Protein</button>
+              <button class="filter-chip" data-filter="low-carb">Low Carb</button>
+              <button class="filter-chip" data-filter="vegan">Vegan</button>
+              <button class="filter-chip" data-filter="keto">Keto</button>
+              <button class="filter-chip" data-filter="under-500">Under 500 kcal</button>
+            </div>
+          </div>
+
+          <!-- Recipe Cards Grid -->
+          <div class="recipes-grid" id="recipes-cards-grid">
+            <!-- JS populated recipe cards -->
+          </div>
+        </div>
+      </section>
+
+      <!-- MEAL ANALYZER TAB -->
+      <section id="analyzer" class="tab-content">
+        <div class="header-banner">
+          <div>
+            <h1 class="page-title">Meal Analyzer</h1>
+            <p class="page-subtitle">Paste recipes or type your meal to decompose ingredients, get portion sizes, and calculate instant nutrition.</p>
+          </div>
+        </div>
+
+        <div class="analyzer-grid">
+          <!-- Text Area Input -->
+          <div class="glass-card input-card">
+            <h3 class="card-title">Describe Your Meal</h3>
+            <p class="card-desc">Type your ingredients with amounts (e.g., "100g chicken breast, 2 eggs, 1 tbsp olive oil, 1 cup cooked white rice"). Place each ingredient on a new line or separate by commas.</p>
+            <div class="text-input-wrapper">
+              <textarea id="analyzer-text-input" placeholder="e.g.,
+2 slices whole wheat bread
+1 medium banana
+2 tbsp peanut butter"></textarea>
+            </div>
+            <div class="analyzer-actions">
+              <button class="btn btn-secondary" id="analyzer-sample-btn">Try Example</button>
+              <button class="btn btn-primary" id="analyzer-btn">
+                <i data-lucide="play"></i> Analyze Meal
+              </button>
+            </div>
+          </div>
+
+          <!-- Analysis Results Panel -->
+          <div class="glass-card results-card" id="analyzer-results-panel">
+            <div class="results-empty-state" id="analyzer-empty-state">
+              <i data-lucide="sparkles" class="empty-icon animate-float"></i>
+              <h3>Ready to Analyze</h3>
+              <p>Type your meal ingredients on the left and hit the Analyze button to see detailed breakdown.</p>
+            </div>
+            
+            <div class="results-content-state hidden" id="analyzer-result-state">
+              <h3 class="card-title">Analysis Breakdown</h3>
+              
+              <div class="analysis-table-container">
+                <table class="analysis-table">
+                  <thead>
+                    <tr>
+                      <th>Ingredient</th>
+                      <th>Quantity</th>
+                      <th class="txt-right">Calories</th>
+                      <th class="txt-right">Protein</th>
+                      <th class="txt-right">Carbs</th>
+                      <th class="txt-right">Fat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analysis-table-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Combined Analysis Summary -->
+              <div class="analysis-summary-totals">
+                <div class="summary-total-item">
+                  <span class="summary-total-lbl">Total Calories</span>
+                  <span class="summary-total-val" id="analysis-total-calories">0 kcal</span>
+                </div>
+                <div class="summary-total-item">
+                  <span class="summary-total-lbl">Protein</span>
+                  <span class="summary-total-val color-protein" id="analysis-total-protein">0g</span>
+                </div>
+                <div class="summary-total-item">
+                  <span class="summary-total-lbl">Carbs</span>
+                  <span class="summary-total-val color-carbs" id="analysis-total-carbs">0g</span>
+                </div>
+                <div class="summary-total-item">
+                  <span class="summary-total-lbl">Fats</span>
+                  <span class="summary-total-val color-fats" id="analysis-total-fats">0g</span>
+                </div>
+              </div>
+
+              <!-- Add to Plan Panel -->
+              <div class="add-to-plan-panel">
+                <h4>Add this Meal to Planner</h4>
+                <div class="add-to-plan-flex">
+                  <div class="select-group">
+                    <label for="analyzer-day-select">Day</label>
+                    <select id="analyzer-day-select">
+                      <option value="monday">Monday</option>
+                      <option value="tuesday">Tuesday</option>
+                      <option value="wednesday">Wednesday</option>
+                      <option value="thursday">Thursday</option>
+                      <option value="friday">Friday</option>
+                      <option value="saturday">Saturday</option>
+                      <option value="sunday">Sunday</option>
+                    </select>
+                  </div>
+                  <div class="select-group">
+                    <label for="analyzer-meal-select">Meal Slot</label>
+                    <select id="analyzer-meal-select">
+                      <option value="breakfast">Breakfast</option>
+                      <option value="lunch">Lunch</option>
+                      <option value="dinner">Dinner</option>
+                      <option value="snacks">Snacks</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary" id="analyzer-add-to-plan-btn">
+                    <i data-lucide="plus-circle"></i> Add to Calendar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALORIE CALCULATOR TAB -->
+      <section id="calculator" class="tab-content">
+        <div class="header-banner">
+          <div>
+            <h1 class="page-title">Calorie & Macro Calculator</h1>
+            <p class="page-subtitle">Calculate your basal metabolic rate (BMR), total energy expenditure (TDEE), and set your optimal nutrient goal split.</p>
+          </div>
+        </div>
+
+        <div class="calculator-grid">
+          <!-- Profile Form Card -->
+          <div class="glass-card profile-form-card">
+            <h3 class="card-title">Physical Metrics</h3>
+            <form id="calculator-form" class="calc-form">
+              <div class="form-row-gender">
+                <label class="form-lbl">Gender</label>
+                <div class="gender-options">
+                  <label class="gender-option">
+                    <input type="radio" name="gender" value="male" checked>
+                    <span class="gender-btn"><i data-lucide="mars"></i> Male</span>
+                  </label>
+                  <label class="gender-option">
+                    <input type="radio" name="gender" value="female">
+                    <span class="gender-btn"><i data-lucide="venus"></i> Female</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-lbl-flex">
+                  <label class="form-lbl" for="calc-age">Age</label>
+                  <span class="form-lbl-val"><span id="age-val">25</span> years</span>
+                </div>
+                <input type="range" class="form-range" id="calc-age" min="15" max="80" value="25">
+              </div>
+
+              <div class="form-group">
+                <div class="form-lbl-flex">
+                  <label class="form-lbl" for="calc-height">Height</label>
+                  <span class="form-lbl-val"><span id="height-val">175</span> cm</span>
+                </div>
+                <input type="range" class="form-range" id="calc-height" min="120" max="220" value="175">
+              </div>
+
+              <div class="form-group">
+                <div class="form-lbl-flex">
+                  <label class="form-lbl" for="calc-weight">Weight</label>
+                  <span class="form-lbl-val"><span id="weight-val">70</span> kg</span>
+                </div>
+                <input type="range" class="form-range" id="calc-weight" min="40" max="150" value="70">
+              </div>
+
+              <div class="form-group">
+                <label class="form-lbl" for="calc-activity">Activity Level</label>
+                <select id="calc-activity" class="form-select">
+                  <option value="sedentary">Sedentary (Little or no exercise)</option>
+                  <option value="lightly-active" selected>Lightly Active (Exercise 1-3 days/week)</option>
+                  <option value="moderately-active">Moderately Active (Exercise 3-5 days/week)</option>
+                  <option value="very-active">Very Active (Exercise 6-7 days/week)</option>
+                  <option value="extra-active">Super Active (Physical job or 2x daily training)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-lbl" for="calc-goal">Primary Fitness Goal</label>
+                <select id="calc-goal" class="form-select">
+                  <option value="lose-fast">Aggressive Fat Loss (-20% deficit)</option>
+                  <option value="lose">Mild Weight Loss (-10% deficit)</option>
+                  <option value="maintain" selected>Maintain Weight (TDEE balance)</option>
+                  <option value="gain">Lean Muscle Gain (+10% surplus)</option>
+                  <option value="gain-fast">Aggressive Bulk (+20% surplus)</option>
+                </select>
+              </div>
+            </form>
+          </div>
+
+          <!-- Target Results Card -->
+          <div class="glass-card target-results-card">
+            <h3 class="card-title">Your Nutrition Plan Targets</h3>
+            
+            <div class="tdee-bmr-meters">
+              <div class="metric-meter">
+                <span class="lbl">Basal Metabolic Rate (BMR)</span>
+                <span class="val" id="calc-bmr-val">1,650 kcal</span>
+              </div>
+              <div class="metric-meter">
+                <span class="lbl">Total Energy Expenditure (TDEE)</span>
+                <span class="val" id="calc-tdee-val">2,260 kcal</span>
+              </div>
+            </div>
+
+            <!-- Target Calorie Display -->
+            <div class="highlighted-target-box">
+              <div class="lbl">Daily Caloric Target</div>
+              <div class="val" id="calc-target-calories-val">2,260</div>
+              <div class="unit">kcal / day</div>
+            </div>
+
+            <!-- Macros Split Adjuster -->
+            <div class="macros-adjuster-panel">
+              <h4 class="adjuster-title">Macronutrient Split Selector</h4>
+              
+              <div class="macro-preset-buttons">
+                <button class="btn btn-sm btn-outline-primary active" data-ratio="balanced">Balanced (40C/30P/30F)</button>
+                <button class="btn btn-sm btn-outline-primary" data-ratio="high-protein">High Protein (35C/40P/25F)</button>
+                <button class="btn btn-sm btn-outline-primary" data-ratio="low-carb">Low Carb / Keto (10C/30P/60F)</button>
+              </div>
+
+              <div class="bar-visualizer-preview">
+                <div class="preview-bar-segment color-carbs" id="split-carbs-bar" style="width: 40%;" title="Carbs"></div>
+                <div class="preview-bar-segment color-protein" id="split-protein-bar" style="width: 30%;" title="Protein"></div>
+                <div class="preview-bar-segment color-fats" id="split-fats-bar" style="width: 30%;" title="Fats"></div>
+              </div>
+
+              <div class="macro-split-breakdown-details">
+                <div class="split-detail">
+                  <span class="dot dot-carbs"></span>
+                  <span class="lbl">Carbs:</span>
+                  <strong id="split-carbs-gram">226g</strong>
+                  <span class="pct">(40%)</span>
+                </div>
+                <div class="split-detail">
+                  <span class="dot dot-protein"></span>
+                  <span class="lbl">Protein:</span>
+                  <strong id="split-protein-gram">170g</strong>
+                  <span class="pct">(30%)</span>
+                </div>
+                <div class="split-detail">
+                  <span class="dot dot-fats"></span>
+                  <span class="lbl">Fats:</span>
+                  <strong id="split-fats-gram">75g</strong>
+                  <span class="pct">(30%)</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary full-width" id="calc-apply-profile-btn">
+              <i data-lucide="check-circle"></i> Save Profile & Update Targets
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GROCERY LIST TAB -->
+      <section id="grocery" class="tab-content">
+        <div class="header-banner">
+          <div>
+            <h1 class="page-title">Automated Grocery List</h1>
+            <p class="page-subtitle">Auto-generated shopping list aggregated from all the recipes and meals on your calendar planner.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="grocery-print-btn">
+              <i data-lucide="printer"></i> Print List
+            </button>
+            <button class="btn btn-outline-danger" id="grocery-clear-all">
+              <i data-lucide="rotate-ccw"></i> Reset List
+            </button>
+          </div>
+        </div>
+
+        <div class="grocery-container">
+          <div class="grocery-main glass-card">
+            <div class="grocery-header">
+              <h3 class="card-title">Shopping Checklist</h3>
+              <div class="grocery-actions-top">
+                <button class="btn btn-sm btn-outline-primary" id="grocery-clear-checked">
+                  Clear Checked
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Add Item Form -->
+            <div class="add-custom-grocery-item">
+              <input type="text" id="grocery-custom-input" placeholder="Add custom item (e.g. Toothpaste, Coffee)...">
+              <select id="grocery-custom-category">
+                <option value="Pantry">Pantry / Other</option>
+                <option value="Produce">Produce (Fruit/Veg)</option>
+                <option value="Meat & Seafood">Meat & Seafood</option>
+                <option value="Dairy & Alternatives">Dairy & Eggs</option>
+                <option value="Bakery">Bakery</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="grocery-custom-add-btn">
+                <i data-lucide="plus"></i> Add
+              </button>
+            </div>
+
+            <div class="grocery-list-grouped" id="grocery-items-grouped">
+              <!-- Dynamically rendered categories and checklists -->
+              <div class="grocery-empty-state" id="grocery-empty-state">
+                <i data-lucide="shopping-cart" class="empty-icon"></i>
+                <h3>Your Grocery List is Empty</h3>
+                <p>Add some meals to your Weekly Planner or use the suggestions menu. The ingredients will automatically group and multiply here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- RECIPE DETAILS MODAL -->
+  <div class="modal-overlay" id="recipe-modal">
+    <div class="modal-content glass-card">
+      <button class="modal-close" id="recipe-modal-close">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="modal-body-content" id="recipe-modal-body">
+        <!-- Dynamically rendered detailed recipe view -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD TO CALENDAR QUICK SELECT MODAL -->
+  <div class="modal-overlay" id="quick-add-modal">
+    <div class="modal-content glass-card modal-small">
+      <button class="modal-close" id="quick-add-modal-close">
+        <i data-lucide="x"></i>
+      </button>
+      <h3 class="modal-title">Schedule Recipe</h3>
+      <div class="quick-add-form">
+        <div class="form-group">
+          <label for="quick-add-day">Select Day</label>
+          <select id="quick-add-day" class="form-select">
+            <option value="monday">Monday</option>
+            <option value="tuesday">Tuesday</option>
+            <option value="wednesday">Wednesday</option>
+            <option value="thursday">Thursday</option>
+            <option value="friday">Friday</option>
+            <option value="saturday">Saturday</option>
+            <option value="sunday">Sunday</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="quick-add-slot">Select Meal Slot</label>
+          <select id="quick-add-slot" class="form-select">
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+            <option value="snacks">Snacks</option>
+          </select>
+        </div>
+        <button class="btn btn-primary full-width" id="quick-add-submit-btn">
+          Add to Plan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Initialization Script -->
+  <script src="app.js"></script>
+</body>
+</html>
